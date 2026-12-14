@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offcut Relay · Local inventory workflow</title>
+<link rel="stylesheet" href="style.css"><script defer src="./results.js"></script></head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true">OR</span> Offcut Relay</a><a class="outline" href="./documentation.html">Technical brief</a></div></header>
+<main class="wrap doc">
+  <section class="hero"><div><p class="kicker">LOCAL INVENTORY REPORTING</p><h1>From inventory file to report.</h1><p class="lead">Validate a scenario, compare the two allocation methods, and keep a retrievable record on your own machine.</p></div></section>
+  <section class="panel"><h2>Run the workflow locally</h2>
+    <p><a href="./offcut-workflow.zip" download>Download source, fixtures, and instructions</a>.</p>
+    <ol><li>Provide a JSON or CSV scenario.</li><li>The workflow uses the same validator and planner as the browser demo.</li><li>View the allocated kilograms, nearest-first result, and per-order assignments.</li><li>Retrieve a previous report by ID. Repeated input returns the existing SQLite record.</li></ol>
+    <p>Run <code>python3 -m workflow.intake_api dist/docs/scenario.csv</code> from the extracted bundle. A loopback REST service is available for local integrations. The notebook-style calibration check runs separately.</p>
+  </section>
+  <section class="panel"><h2>n8n fixture execution</h2>
+    <p>A self-hosted n8n instance sent the CSV fixture to the loopback planner. Two runs stored one SQLite report with 121 kg allocated versus 86 kg nearest-first.</p>
+    <p><a href="./n8n-eval.json" download>Download the verification result</a>. The importable n8n workflow is in the source bundle.</p>
+  </section>
+  <section class="panel"><h2>Local model evidence test</h2>
+    <p>Four open-weight models ran on CPU using llama.cpp. A separate Ollama run exercised Qwen2.5 0.5B. The test measures which known passage each model selected from a short list. Each output has a source link.</p>
+    <div class="metrics"><table><thead><tr><th scope="col">Runtime</th><th scope="col">Model</th><th scope="col">Expected source selected</th></tr></thead><tbody id="local-metrics"></tbody></table></div>
+    <p id="local-status" role="status"></p>
+    <p>These are small fixture checks. Several runs selected a different passage. <a href="./local-models.json" download>llama.cpp per-case results</a> · <a href="./ollama-eval.json" download>Ollama per-case results</a></p>
+  </section>
+  <section class="panel"><h2>Calibration under simulated conditions</h2>
+    <p>The experiment uses 700 synthetic source observations, 500 independent calibration observations, and 500 shifted holdout observations. Lower scores are better.</p>
+    <div class="metrics"><table><thead><tr><th scope="col">Approach</th><th scope="col">Brier</th><th scope="col">Log loss</th></tr></thead><tbody id="metrics"></tbody></table></div>
+    <p id="metric-status" role="status"></p><p><a href="./calibration.json" download>Download the evaluated metrics</a>. Field validation would require real pickup outcomes.</p>
+  </section>
+</main></body></html>

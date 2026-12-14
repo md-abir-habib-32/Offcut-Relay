@@ -1,0 +1,19 @@
+{
+  "data": "synthetic",
+  "features": [
+    "distance",
+    "pickup slack",
+    "order weight"
+  ],
+  "source_training_rows": 700,
+  "target_calibration_rows": 500,
+  "target_holdout_rows": 500,
+  "baseline": {
+    "brier": 0.251,
+    "log_loss": 0.7109
+  },
+  "adapted": {
+    "brier": 0.1345,
+    "log_loss": 0.4154
+  }
+}

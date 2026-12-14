@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offcut Relay · Fabric matching workbench</title>
+<meta name="description" content="Match leftover garment fabric to workshops that can use it. Compare a planned allocation to a nearest-first baseline.">
+<link rel="stylesheet" href="style.css"><script defer src="intake.js"></script><script defer src="export.js"></script><script defer src="relay.js"></script></head>
+<body>
+<header><div class="wrap nav"><a href="./" class="brand"><span aria-hidden="true">OR</span> Offcut Relay</a><a class="outline" href="./documentation.html" id="docs-link">Documentation</a><span class="nav-label" id="demo-label">Advanced tools</span><button class="outline" id="lang" type="button" lang="bn">বাংলা</button></div></header>
+<main class="wrap">
+<nav class="switch" aria-label="Simulator sections"><a id="sim-tab" href="#simulator">Scenario simulator</a><a id="data-tab" href="#data">Advanced data management</a></nav>
+<div id="simulation-pane">
+  <section class="hero"><div><p class="kicker" id="kicker">FABRIC SURPLUS MATCHING</p><h1 id="headline">Give surplus fabric<br>a second shift.</h1><p class="lead" id="lead">Match factory leftovers to small workshops with compatible orders, enough material, and time to collect it.</p></div>
+  <div class="controls"><label for="scenario" id="scenario-label">Demo scenario</label><select id="scenario"><option value="morning">Gazipur morning shift</option><option value="rush">Tight pickup windows</option></select><label for="priority" id="priority-label"></label><input id="priority" type="range" min="0" max="100" value="20" step="5"><div class="range-ends"><span id="volume">Reuse more</span><span id="reliable">Favor reliable pickups</span></div></div></section>
+  <div class="explanation" id="explanation">Synthetic data. Change quantities or close a lot to see how the plan adapts.</div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <div class="grid">
+    <section class="panel"><div class="section-head"><div><h2 id="lots-title">Available lots</h2><p id="lots-desc">Edit the stock available for pickup.</p></div><span id="lot-count"></span></div><div id="lots"></div></section>
+    <section class="panel"><div class="section-head"><div><h2 id="matches-title">Recommended handoffs</h2><p id="matches-desc">Open a match to check the reasoning.</p></div></div><div id="matches" aria-live="polite"></div></section>
+  </div>
+  <details class="panel method"><summary id="method-title">How the plan is calculated</summary><p id="method-copy"></p></details>
+</div>
+<section id="data-pane" hidden>
+<h1 id="data-title">Advanced data management</h1>
+<p id="current" aria-live="polite"></p>
+<section class="panel"><h2 id="in-title">Import scenario</h2>
+<p id="limit">CSV, JSON, XML or HTML · up to 32 KB, six lots and six orders. Imports replace the current simulation only.</p>
+  <div class="import-bar"><input id="scenario-file" aria-labelledby="in-title" type="file" accept=".json,.csv,.xml,.html,.htm"><a id="sample-link" href="./scenario.json" download>Download JSON template</a><a id="formats-link" href="./documentation.html#data">CSV, XML and HTML templates</a><p id="import-status" role="status"></p></div>
+  </section>
+<section class="panel"><h2 id="out-title">Export data</h2>
+<div class="import-bar"><select aria-label="Export content" id="content"><option value="plan">Allocation plan</option><option value="scenario">Scenario inputs</option></select>
+<select aria-label="File format" id="format"><option>CSV</option><option>JSON</option><option>XML</option></select>
+<button class="outline" id="export" type="button">Download</button></div>
+<p id="export-note"></p></section>
+<section class="panel"><h2 id="device-title">Device storage</h2><p id="device-note">Save one scenario, including stock edits and pickup priority, in this browser.</p>
+<section class="import-bar" aria-label="Device storage">
+    <button class="outline" id="save-local" type="button">Save inputs</button><button class="outline" id="load-local" type="button">Restore inputs</button><button class="outline" id="clear-local" type="button">Clear saved copy</button><p id="storage-status" role="status"></p>
+  </section>
+</section></section>
+  <footer id="footer">Prototype for simulated handoffs. Coordinate any real pickup directly with the workshop.</footer>
+</main></body></html>

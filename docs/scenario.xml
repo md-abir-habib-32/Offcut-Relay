@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scenario>
+  <row><kind>lot</kind><id>L01</id><name>Tongi Knit</name><fabric>cotton</fabric><color>navy</color><kg>38</kg><ready>9</ready><deadline></deadline><km></km></row>
+  <row><kind>lot</kind><id>L02</id><name>Bhawal Textiles</name><fabric>cotton</fabric><color>navy</color><kg>26</kg><ready>10</ready><deadline></deadline><km></km></row>
+  <row><kind>lot</kind><id>L03</id><name>Konabari Mill</name><fabric>denim</fabric><color>indigo</color><kg>23</kg><ready>9</ready><deadline></deadline><km></km></row>
+  <row><kind>lot</kind><id>L04</id><name>Board Bazar Knit</name><fabric>jersey</fabric><color>gray</color><kg>20</kg><ready>11</ready><deadline></deadline><km></km></row>
+  <row><kind>lot</kind><id>L05</id><name>Joydebpur Stitch</name><fabric>cotton</fabric><color>white</color><kg>32</kg><ready>10</ready><deadline></deadline><km></km></row>
+  <row><kind>order</kind><id>O01</id><name>Tongi Bag Studio</name><fabric>cotton</fabric><color>navy</color><kg>24</kg><ready></ready><deadline>14</deadline><km>2|5|12|8|10</km></row>
+  <row><kind>order</kind><id>O02</id><name>Bhawal Uniforms</name><fabric>cotton</fabric><color>navy</color><kg>35</kg><ready></ready><deadline>16</deadline><km>5|3|9|11|7</km></row>
+  <row><kind>order</kind><id>O03</id><name>Gazipur Repair Hub</name><fabric>denim</fabric><color>indigo</color><kg>16</kg><ready></ready><deadline>15</deadline><km>8|7|4|10|6</km></row>
+  <row><kind>order</kind><id>O04</id><name>College Road Tailors</name><fabric>jersey</fabric><color>gray</color><kg>18</kg><ready></ready><deadline>13</deadline><km>8|11|6|7|4</km></row>
+  <row><kind>order</kind><id>O05</id><name>Kapasia Home Goods</name><fabric>cotton</fabric><color>white</color><kg>28</kg><ready></ready><deadline>12</deadline><km>13|12|16|15|23</km></row>
+</scenario>
